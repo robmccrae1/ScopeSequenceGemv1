@@ -1,0 +1,457 @@
+import React, { useState } from 'react';
+import { X, BookOpen, Clock, GraduationCap, Lightbulb, CheckCircle, ArrowRight, Brain, Shield, MessageSquare, Zap, Eye, PenTool, User, ArrowLeft, Printer, Share2, Laptop, AlertTriangle } from 'lucide-react';
+
+const moves = [
+  { id: 1, title: "Move 1: Know Your Machine", icon: Brain, color: "bg-blue-100 text-blue-800", border: "border-blue-200", hoverBorder: "hover:border-blue-400" },
+  { id: 2, title: "Move 2: Think With, Not Through", icon: Zap, color: "bg-amber-100 text-amber-800", border: "border-amber-200", hoverBorder: "hover:border-amber-400" },
+  { id: 3, title: "Move 3: Flip the Script on Assessment", icon: CheckCircle, color: "bg-emerald-100 text-emerald-800", border: "border-emerald-200", hoverBorder: "hover:border-emerald-400" },
+  { id: 4, title: "Move 4: Speak Machine", icon: MessageSquare, color: "bg-purple-100 text-purple-800", border: "border-purple-200", hoverBorder: "hover:border-purple-400" },
+  { id: 5, title: "Move 5: Trust But Verify", icon: Shield, color: "bg-rose-100 text-rose-800", border: "border-rose-200", hoverBorder: "hover:border-rose-400" },
+  { id: 6, title: "Move 6: Create What AI Cannot", icon: PenTool, color: "bg-indigo-100 text-indigo-800", border: "border-indigo-200", hoverBorder: "hover:border-indigo-400" },
+  { id: 7, title: "Move 7: Own Your AI Story", icon: User, color: "bg-cyan-100 text-cyan-800", border: "border-cyan-200", hoverBorder: "hover:border-cyan-400" },
+];
+
+const yearLevels = [
+  "Years 1-2",
+  "Years 3-4",
+  "Years 5-6",
+  "Years 7-8",
+  "Years 9-10",
+  "Years 11-13"
+];
+
+// Expanded Data Extraction with richer details and AI Tools
+const tasks = {
+  // Move 1
+  "1-0": { 
+    title: "Task 1A: The Smart Hunt", 
+    duration: "1 lesson (45 min)", 
+    curriculum: "Digital Technologies, Science", 
+    desc: "Students go on a hunt around the school (or their home) to find things that are 'smart' — things that seem to make decisions or respond to what you do. They sort what they find into two groups: 'Smart Technology' and 'Not Smart.' This builds the foundational concept that some machines respond to input, but none of them are actually thinking.", 
+    activity: [
+      "Teacher introduces the question: 'What makes something smart? Is your pencil smart? Is Siri smart? Is a light switch smart?' Quick class discussion.",
+      "In pairs, students walk around the school with a simple recording sheet (drawn or written). They find 5 things and decide: smart or not smart?",
+      "Back in class, pairs share their finds. Teacher creates two columns on the board. Students place their items.",
+      "Class discusses: 'What do the smart things have in common?' (They all respond to something — voice, touch, movement, light.)",
+      "Teacher introduces the word 'sensor' — smart things have sensors that detect input, and rules that decide what to do.",
+      "Students draw their favourite 'smart thing' and label: what goes IN (the input) and what comes OUT (the response)."
+    ],
+    notes: "Resist giving the 'answer' too early. Let students debate whether something is smart. A light switch is a great edge case — it responds to input but has no 'decision.' The messiness of the sorting IS the learning. Accept all reasonable answers and probe with 'why do you think that?'", 
+    success: "Students can identify at least 3 'smart' technologies and explain in their own words what makes them respond. Students understand that 'smart' means 'responds to input', not 'alive' or 'thinking.'", 
+    extension: "Students design their own 'smart invention' — draw a device, label its sensor (input) and its response (output). What problem does it solve?",
+    aiTools: "None required (Conceptual)"
+  },
+  "1-1": { 
+    title: "Task 2A: AI in My Day", 
+    duration: "2 lessons (45 min each)", 
+    curriculum: "Digital Technologies, Social Sciences, English", 
+    desc: "Students track every encounter with AI over a 24-hour period using a simple log, then create a visual map showing how much AI they interact with without even noticing. Most students are shocked by the result — and that surprise is the hook for deeper learning.", 
+    activity: [
+      "Lesson 1: Teacher shows 5 everyday scenarios (watching YouTube, using Google Maps, Spotify playing a song, spell-check in Google Docs, a smart fridge). Ask: 'Which of these use AI?' (Answer: all of them.)",
+      "Introduce the AI Spotting Log — a simple table with columns: Time, What I Was Doing, AI Involved? (Yes/No/Maybe), What Was the AI Doing?",
+      "Students take the log home and fill it in from after school until bedtime, then from waking up to arriving at school.",
+      "Lesson 2: Students count their AI encounters. Teacher collects totals and creates a class graph on the board.",
+      "In groups of 3–4, students create a poster: 'AI in Our Lives' showing the different types of AI they found.",
+      "Gallery walk: groups visit each other’s posters and add sticky-note questions or surprises.",
+      "Closing discussion: 'Were you surprised? What would happen if all the AI suddenly stopped working?'"
+    ],
+    notes: "The 'Maybe' column is crucial — it is the space for uncertainty. Encourage students to use it. Expect debate about whether spell-check counts as AI (it does, broadly). The goal is awareness, not perfect classification. Send a note home so families understand the homework task.", 
+    success: "Students identify at least 8 AI encounters in 24 hours. Students can explain what the AI is doing in each case (recommending, predicting, correcting, sorting). Posters show a variety of AI types, not just voice assistants.", 
+    extension: "Students pick one AI system from their log and research: 'Who made this? What data does it use? Who decided how it works?' Present findings to the class.",
+    aiTools: "None (Observation task)"
+  },
+  "1-2": { 
+    title: "Task 3A: Train Your Own AI (Teachable Machine)", 
+    duration: "2–3 lessons (45 min each)", 
+    curriculum: "Digital Technologies, Science, Mathematics", 
+    desc: "Students use Google's Teachable Machine (a free, browser-based tool) to train a simple image classifier. They photograph objects, train the model, test it, and discover firsthand how training data affects what AI 'learns.' This is the most powerful activity in the Junior School programme because students experience the AI learning process directly.", 
+    activity: [
+      "Lesson 1: Teacher demonstrates Teachable Machine (teachablemachine.withgoogle.com). Train a simple model live: 'pencil vs. pen' using the webcam. Show how it works with good training data, then test with an edge case.",
+      "In pairs, students choose their own classification challenge: 'leaf types,' 'school shoes vs. sports shoes,' 'happy face vs. sad face,' etc.",
+      "Students collect training images (at least 20 per category) using the webcam tool. Teacher circulates and asks: 'Are all your images different enough?'",
+      "Lesson 2: Students train their models and test them. Record results: How accurate is it? When does it get confused?",
+      "Deliberately break the model: change the lighting, use an object the model hasn't seen, or hold something at an unusual angle. What happens?",
+      "Lesson 3: Class debrief. Each pair shares: what worked, what confused the model, what they learned about how AI learns.",
+      "Key synthesis: 'Your AI was only as good as the data you gave it. What would happen if all your training photos were taken in one room? What if they were all of one skin colour?'"
+    ],
+    notes: "Teachable Machine runs entirely in the browser — no installation, no accounts, no data leaving the device. It is safe for school use. Expect some models to fail spectacularly — this is the best learning. When a model trained on photos of a white cat fails to recognise a black cat, students have viscerally understood bias in AI training data.", 
+    success: "Students can explain that AI learns from examples (training data) and can only recognise what it has been trained on. Students demonstrate that limited or biased training data produces a model that doesn't work well for everyone/everything. Students articulate in their own words how this connects to real-world AI bias.", 
+    extension: "Students write a 'Data Diversity Checklist' — a list of things to check to make sure training data is fair and representative. Share with the class. Could this apply to real AI companies?",
+    aiTools: "Google Teachable Machine (teachablemachine.withgoogle.com)"
+  },
+  "1-3": { 
+    title: "Task 4A: The Hallucination Hunt", 
+    duration: "1 lesson (50 min)", 
+    curriculum: "Digital Technologies, English, any subject area", 
+    desc: "Students deliberately try to catch AI hallucinating. Working in pairs, they ask an AI chatbot factual questions across different subject areas and systematically verify every claim against reliable sources. They document their findings in a 'Hallucination Report' — building a permanent instinct to verify before trusting.", 
+    activity: [
+      "Teacher introduces the term 'hallucination' in the AI context: when AI generates confident, detailed, completely false information. Show one dramatic example.",
+      "In pairs, students choose a topic they are currently studying in any subject. Each pair crafts 5 factual questions about that topic.",
+      "Students ask the AI each question and copy the full response into their Hallucination Report template (provided by teacher).",
+      "For EVERY factual claim in each response, students find a reliable source (textbook, encyclopaedia, school database) that confirms or contradicts it. They highlight claims in green (verified), red (false), or orange (unverifiable).",
+      "Each pair tallies their results: out of X total claims, how many were verified? How many hallucinated? What percentage were unverifiable?",
+      "Class compiles data: which subject areas had the most hallucinations? Which types of questions tripped up the AI?",
+      "Pairs write a 1-paragraph summary: 'What we learned about trusting AI, and what we will do differently.'"
+    ],
+    notes: "Set clear expectations: this is a research exercise, not a chance to ask inappropriate questions. Provide the Hallucination Report template so students stay focused on systematic verification. The quantitative element (tallying percentages) makes this feel rigorous and scientific. Students are often genuinely surprised by the error rate on niche or recent topics.", 
+    success: "Students identify at least 2 genuine hallucinations with evidence. The Hallucination Report shows systematic verification (not just gut feeling). Students can explain WHY AI hallucinates (pattern prediction, no actual knowledge) and articulate a personal strategy for verification.", 
+    extension: "Compare hallucination rates across two different AI tools on identical questions. Present findings to the class. Which tool is more reliable for your subject area?",
+    aiTools: "ChatGPT, Claude, or Gemini"
+  },
+  "1-4": { title: "Task 5A: How Language Models Actually Work", duration: "2 lessons (50 min each)", curriculum: "Digital Technologies, English, Mathematics (Statistics)", desc: "Students build an intuitive understanding of how large language models work through a hands-on 'next word prediction' exercise, then explore tokenisation, probability, and the transformer architecture at a conceptual level. They do not need to code — the goal is conceptual understanding, not technical implementation.", activity: ["Lesson 1 — Next Word Prediction: Display a sentence with the last word missing: 'The cat sat on the ___.' Every student writes their prediction. Tally results: most students say 'mat.' Why? Because they have seen that pattern before. This is EXACTLY what a language model does.", "Try harder examples: 'The government announced a new policy on ___.' More variation now — because the context is more ambiguous. Discuss: when does prediction become hard?", "Teacher explains: LLMs do this same process but at enormous scale, predicting the next 'token' (word fragment) based on billions of examples. They are sophisticated prediction engines.", "Introduce tokenisation using an online tokeniser tool. Students type sentences and see how they are broken into tokens. 'Why does the AI see 'unbelievable' as multiple tokens?'", "Lesson 2 — Temperature and Creativity: Teacher demonstrates the 'temperature' setting on a chatbot. At low temperature (0), the AI always picks the most probable next word: safe, predictable, boring. At high temperature (1+), it picks less likely words: creative, surprising, sometimes nonsensical.", "Students experiment: generate the same prompt at different temperature settings and compare outputs. How does probability shape 'creativity'?", "Discussion: 'If all AI output is probability-based prediction, can AI be truly creative? What does this mean for AI-generated art, music, and writing?'", "Students write a 200-word explainer: 'How ChatGPT works, explained to a Year 6 student.' This forces them to simplify without losing accuracy."], notes: "This is conceptual, not technical. Avoid getting into the mathematics of transformers or attention mechanisms. The key insights are: (1) LLMs predict the next token, (2) they learn patterns from data, (3) higher probability = safer but less creative output. The 'explain to a Year 6 student' writing task is a great formative assessment of understanding.", success: "Students can explain next-word prediction as the core mechanism of LLMs. Students understand that 'temperature' controls the trade-off between safety and creativity. The 'explain to Year 6' piece is accurate, clear, and avoids both oversimplification and unnecessary jargon.", extension: "Research and present on one topic: training data scale (how much data does GPT-4 use?), the environmental cost of training (how much energy?), or the 'black box' problem (why can't even the builders explain exactly why the model says what it says?).", aiTools: "OpenAI Tokenizer, ChatGPT/Claude (Temperature settings)" },
+  "1-5": { title: "Task 8A: The AI Policy Brief", duration: "4–5 lessons + independent research", curriculum: "Social Sciences, English, Digital Technologies, any NCEA L3 / IB course", desc: "Students write a formal policy brief on an AI issue facing New Zealand. They research the issue, analyse multiple perspectives, evaluate evidence, and present actionable recommendations — exactly the kind of sophisticated, real-world analytical writing that defines NCEA Excellence and IB higher marks. The best briefs are submitted to the school board, local MP, or published on the school blog.", activity: ["Teacher presents 5–6 policy topics relevant to NZ. Examples: Should NZ require AI literacy in the national curriculum? Should NZ regulate AI-generated deepfakes? How should NZ schools handle AI in NCEA assessment?", "Students select a topic (individually or in pairs) and begin research. They must find at least: 2 NZ-specific sources, 2 international sources, 1 Maori or Pacific perspective (where relevant), and 1 source they disagree with.", "Students learn the policy brief format: Executive Summary, Background, Analysis (at least 2 perspectives), Evidence Review, Recommendations, and References.", "Draft → Peer review → Teacher feedback → Final version. The iterative process is explicit and mirrors real policy development.", "Students may use AI as a research tool, but must follow the AI Research Audit protocol from Year 12. Any AI use must be documented and acknowledged.", "Final briefs are presented to a panel: could include senior leadership, a board member, a parent with relevant expertise, or a local councillor.", "The best briefs are genuinely submitted to relevant stakeholders. Students see that their work can have real impact beyond the classroom."], notes: "This is the capstone task for Move 1. It requires everything students have learned about AI across their schooling: understanding the technology, evaluating claims critically, recognising bias, and engaging with genuine ethical complexity. The authentic audience is crucial — students write differently when they know real people will read their work. Connect with your school's senior leadership team or board early to arrange the presentation panel.", success: "Policy brief demonstrates sophisticated understanding of the AI issue, including technical, ethical, and social dimensions. At least 4 perspectives are represented, including at least one the student disagrees with. Recommendations are specific, practical, and grounded in evidence. Writing quality is at NCEA Level 3 Excellence / IB 6–7 standard. AI use (if any) is transparently documented.", extension: "Submit the brief to a genuine policy audience: the school board, the local MP, NZQA's consultation process, or a relevant advocacy organisation. Track whether it receives a response. Write a reflection on the experience of contributing to public discourse.", aiTools: "Research tools (with audit trail)" },
+
+  // Move 2
+  "2-0": { 
+    title: "Task 2.1A: My Idea First", 
+    duration: "45 min", 
+    curriculum: "English, Thinking", 
+    desc: "Draw or write your own answer first. Then see AI suggestions. Compare and reflect on the differences.", 
+    activity: [
+      "Teacher asks fun open question (no right answer).",
+      "Students draw/write their idea (15 min).",
+      "Share ideas with partner.",
+      "Show AI-generated suggestions on screen.",
+      "Compare on Venn diagram: what's different? Which do you prefer?",
+      "Decorate your drawing with one AI idea you liked.",
+      "Discuss: when is good to listen to others? When to stick with own idea?"
+    ],
+    notes: "Habit formation is key. Even Y1-2 should: Think first. Listen. Decide. This counters myth that AI ideas are always better.", 
+    success: "Student creates original idea before seeing AI. Can articulate in own words why they prefer their idea or AI's idea. Venn diagram shows clear comparison.", 
+    extension: "Interview family: do they think of their own solution first or ask someone? Report back.",
+    aiTools: "Teacher-controlled AI (ChatGPT/Claude)"
+  },
+  "2-1": { 
+    title: "Task 2.2A: The Suggestion Box", 
+    duration: "2 x 45 min", 
+    curriculum: "English, Writing", 
+    desc: "AI gives 3 writing suggestions. You choose one, reject all, or mix ideas. You MUST explain WHY in writing.", 
+    activity: [
+      "Write story starter (5-6 sentences).",
+      "See 3 AI continuations (teacher-prepared).",
+      "Choose one OR reject all, with a written reason (2 sentences why).",
+      "Select strong examples and read aloud.",
+      "Celebrate thoughtful choices."
+    ],
+    notes: "Pre-generate all AI suggestions. The written explanation is where thinking happens. Accept all reasonable explanations.", 
+    success: "Student clearly chooses/rejects suggestions with written reasoning. Reasons show genuine engagement, not guessing.", 
+    extension: "Use chosen AI suggestion as springboard but modify it. Mark changes in different color. Reflection: what did you change and why?",
+    aiTools: "ChatGPT or Claude (Teacher-generated)"
+  },
+  "2-2": { title: "Task 2.3A: Human vs AI Story", duration: "2 x 45 min", curriculum: "English, Writing, Reflection", desc: "Write personal story about real experience. Ask AI to write story on same topic. Compare: what makes yours special? What does AI miss?", activity: ["Model with teacher's personal story (sensory details, emotions, specifics).", "Students write real experience in 2-3 paragraphs (emphasize own words, details only they know).", "Share story with partner who asks: what surprised me?", "See AI stories on similar topics (teacher-prepared).", "Compare human vs AI: create chart of what human story has that AI doesn't.", "Write paragraph: what makes MY story different?"], notes: "Present work valued first. Comparison is about identifying unique human dimensions, not ranking quality. Students will write: 'my story has real feelings' - that's the insight.", success: "Student story has specific, verifiable details from real experience. Comparison chart identifies 3+ dimensions where human differs (emotional authenticity, sensory detail, uncertainty, voice). Reflection articulates something unique about human storytelling.", extension: "Write letter to AI: 'Here's what you got right, here's what you missed'.", aiTools: "ChatGPT (Teacher-controlled)" },
+  "2-3": { title: "Task 2.4A: Socratic Sparring Partner", duration: "2-3 x 50 min", curriculum: "English, Debating, Thinking", desc: "Take position on debatable question. Use AI as debate opponent. Defend your view. Journal how thinking evolved.", activity: ["Take position, write 1-paragraph argument.", "Explain activity: AI will challenge you. Defend or change mind if AI makes good point.", "Interact with AI on devices. Conversation: you claim, AI asks probing questions, you respond.", "Journal: do you still agree? What didn't you consider? Did AI convince you?", "After 5-6 exchanges, write reflection: did thinking change? Why or why not?", "Share journals in small groups."], notes: "Monitor conversations for genuine engagement. Cognitive dissonance is valuable. Emphasize that changing mind is learning. Journal IS where thinking happens.", success: "Journal shows genuine responses to AI points, not just repetition. Reflection articulates moments of reconsideration or argument strengthening. Evidence of at least one shift in thinking.", extension: "Repeat debate 2 weeks later. Compare journals. Did thinking deepen?", aiTools: "ChatGPT, Claude, or Gemini" },
+  "2-4": { title: "Task 2.5A: The Revision Layer", duration: "3 x 50 min", curriculum: "English, any subject", desc: "Write essay. Ask AI to critique (NOT rewrite). Decide which critiques to accept. Document why in revision log.", activity: ["Write first draft (500-700 words).", "Ask AI: please critique this. What's unclear? Where could I add evidence? Where is argument weak?", "Create revision log: 3 columns (AI critique, do I agree? why?, will I revise? what?)", "Decide explicitly: accept or reject each critique with reasoning.", "Revise based only on accepted critiques. Mark every change.", "Peer review: does student's reasoning make sense?", "Reflection: how did AI's critique help thinking?"], notes: "Log teaches critical evaluation of feedback. Students may reject valid critiques - that's fine if they articulate why. The deciding process IS the learning.", success: "Revision log shows thoughtful decisions for each point. Student explains why accepted/rejected. Revision marks are clear and justified. Reflection articulates learning.", extension: "Compare with classmate's revised version from same essay template. Did you make different choices? Why?", aiTools: "ChatGPT or Claude" },
+  "2-5": { title: "Task 2.6A/2.7A: Collaborative Research Protocol", duration: "4-5 lessons + project", curriculum: "IB/Advanced Research", desc: "Design complete methodology for human-AI collaboration in research. Document protocol, follow rigorously, evaluate whether AI enhanced thinking.", activity: ["Select research question in your field.", "Design Collaborative Research Protocol: phases (brainstorm, lit search, analysis, synthesis) + role for AI in each + guardrails.", "Example: AI generates research questions, I verify sources; AI summarizes, I interpret.", "Include guardrails: I will NOT write conclusions; I will verify every source.", "Execute research following protocol. Log deviations and why.", "Weekly reflection on process.", "Write methodology reflection: did AI enhance thinking? When most useful? Next time what would change?"], notes: "Protocol is the learning. Some discover AI less useful than expected; others find powerful synergies. Both insights are valuable. This models sophisticated AI use at professional level.", success: "Protocol detailed and specific with guardrails. Deviations logged and explained. Evaluation shows critical thinking about AI's real impact on research thinking.", extension: "Publish protocol as public resource: 'My Collaborative Research Protocol in [Field]'.", aiTools: "Specialized tools (Perplexity, Scholar) + general LLMs" },
+
+  // Move 3
+  "3-0": { title: "Task 3.1A: Fair Play Circle", duration: "1 lesson + anchor chart", curriculum: "Social Sciences, Health", desc: "Explore what my own work means through discussion. When is help OK? When is it not? Build foundational integrity thinking.", activity: ["Gather in circle. Ask: if you build Lego house and friend builds part, whose is it?", "Build discussion with more scenarios about sharing work.", "Create two anchor charts: Helping Hands (OK) and Not OK.", "Read scenarios: using dictionary, copying, adult helping, adult writing for you.", "Discuss edge cases: asking teacher question? Using picture from internet?", "Create Fair Play Poster together. Display all term.", "Revisit regularly: reinforce integrity thinking."], notes: "Goal is habit and thinking, not rules. Y1-2 should learn: their thinking is valued. Avoid shame language. Normalize integrity conversations.", success: "Can identify 2+ examples fair play and 2+ not fair. Understand asking for help differs from copying. Poster reflects genuine thinking.", extension: "Revisit poster in 3 weeks. Did thinking change? Add new scenarios.", aiTools: "None" },
+  "3-1": { title: "Task 3.2A: Show Your Working", duration: "2 x 45 min + ongoing", curriculum: "Mathematics, Thinking", desc: "Solve problems and explain thinking in multiple ways: words, pictures, numbers. Assessment prizes thinking, not just answers.", activity: ["Lesson 1: teach three ways to explain solution (draw, tell story, use numbers).", "Work through problem together showing all three explanations.", "Discuss: if someone only saw numbers, could they understand thinking?", "Lesson 2: students solve problems, choose preferred explanation method(s).", "Evaluate explanation, not just answer. Wrong answer with smart thinking gets feedback on thinking.", "Over time: teach students to explain thinking to peer.", "Create class wall: Different Ways to Explain."], notes: "When assessment values explanation over answers, AI becomes less threat. AI gives answer but not genuine human thinking. By making explanation central, you shift goal.", success: "Shows working in at least one method. Explanation clear enough for peer to follow. Can articulate reasoning, not just answer.", extension: "Explain same solution three ways (drawing, story, numbers). Which worked best? Why?", aiTools: "None" },
+  "3-2": { title: "Task 3.3A: Checkpoint Challenge", duration: "3 checkpoints over 3 weeks", curriculum: "English, Humanities", desc: "Task assessed at three points: plan, draft, final. Reveals thinking in action. Harder to hide incomplete understanding or AI work.", activity: ["Announce checkpoints upfront.", "Checkpoint 1 (week 1): submit plan. How will you approach? What do you know? Need to learn? Feedback on thinking quality.", "Checkpoint 2 (week 2): rough draft. Is thinking developing? Where stuck? What missing? Specific, supportive feedback.", "Checkpoint 3 (week 3): final. But teacher sees journey. Process valued.", "Reflection: what learned at each checkpoint? When stuck? How unstuck?", "Grade the journey, not destination."], notes: "AI-resilient because values process. Student can't write with AI at planning stage without revealing it. Plan reveals understanding. Draft shows real work. Final must match journey.", success: "Plan shows genuine thinking. Draft shows effort and understanding. Final builds logically from plan and draft. Progression clear. Reflection shows metacognition.", extension: "Invert: start with final, create plan and draft that would logically lead to it. Can you do it? Tests whether you understand own work.", aiTools: "None" },
+  "3-3": { title: "Task 3.4A: AIAS Level Sorting", duration: "2 x 50 min", curriculum: "Digital Technologies", desc: "Learn AI Assessment Scale. Sort 10 assessment tasks by resilience level. Defend classifications. Understand what makes assessment AI-proof.", activity: ["Introduce AIAS levels: Level 1 (AI fully completes) through Level 4 (AI limited utility).", "Tasks to sort: formal letter, factual recall, analyzing unseen poem, interview, experiment design, summarizing, defending view, create artwork, multi-step math, personal reflection.", "Pair sort on spectrum.", "Discuss: why is letter Level 1? Could you write better? Why is new poem higher?", "Debrief: patterns - what can AI do? What struggles? (Factual recall, routine, summarizing vs novel thinking, personal voice, lived experience, moral reasoning).", "Sketch: what tasks would you create to assess real learning?"], notes: "Teaches assessment design through AI lens. Students understand: good assessment not about hiding AI, about asking questions that matter. Tests that AI passes aren't very good.", success: "Sort shows AIAS understanding. Explanations reveal thinking about why different resilience. Can articulate what makes task AI-proof. Application shows assessment design thinking.", extension: "Create AIAS Sorting game: shuffle level labels. Can classmates sort just by reading tasks?", aiTools: "None" },
+  "3-4": { title: "Task 3.5A: Redesign This Assessment", duration: "3 x 50 min", curriculum: "Digital Technologies, Design Thinking", desc: "Take traditional task. Redesign to be genuinely AI-resilient and assess deeper learning. Present redesigned version and rationale.", activity: ["Show sample traditional task: 1000-word essay on WWI causes. Discuss issues: what's hard to assess? What can AI do?", "Pair selects real task or teacher-provided option.", "Analyze: what's intended learning? What really being tested? Can AI do it?", "Design phase: sketch redesigned version (add oral component? Checkpoints? Primary source analysis + own interpretation? Peer/self-assessment? Performance-based?)", "Rationale: for each change, write why it makes assessment stronger.", "Presentations: original vs redesigned. Class votes. Discussion: what if all assessments redesigned?", "Reflect: harder than expected?"], notes: "Students move from passive test-takers to designers. Some realize assessment harder to design well than to take. All understand assessment shapes learning.", success: "Redesigned assessment coherent and thoughtfully justified. Each change has clear rationale. Genuinely different and more effective. Student articulates learning gains.", extension: "Pitch redesigned assessment to real teacher. Ask if they'd trial it. Get permission to pilot?", aiTools: "None" },
+  "3-5": { title: "Task 3.6A: Oral Defence Simulation", duration: "2 x 50 min + practice", curriculum: "English, NCEA subject", desc: "Write essay. Defend it orally in viva voce (oral exam) with peer or teacher asking probing questions. Peer-assessed. Reveals whether understanding is real or surface.", activity: ["Explain viva voce: write something, intelligent person asks hard questions, you think on feet and explain reasoning.", "Model mini-viva: you defend position, show good defending ('let me think...', 'you have point, here why I still think...', 'actually you're right, I might change').", "Students write 400-600 word response to prompt (NCEA-style).", "Lesson 2: pair students. One defends (respondent), one asks probing questions (questioner).", "Questioner has stems: why that evidence? What if...? Counterargument to...? Explain differently?", "Viva 8-10 minutes. Questioner notes. Respondent explains without reading from work.", "Swap roles.", "Peer-assess: did respondent understand own work? Could defend? Think on feet?", "Reflection: what did oral defence reveal about understanding that written work didn't?"], notes: "Viva is legitimate assessment (used in universities worldwide). Nearly impossible to fake in real time. For NCEA, students can request viva in some internal assessments.", success: "Defends position coherently without reading directly from essay. Handles challenges by thinking. Can rephrase arguments when asked. Peer assessment honest and specific.", extension: "Post-defence reflection: what would you change about written work? Why?", aiTools: "None" },
+
+  // Move 4 
+  "4-0": { title: "Task 4.1A: Robot Commands", duration: "45 min", curriculum: "Digi Tech", desc: "Give precise instructions to partner-robot to complete task. Discover precision needed. How easy to assume understanding.", activity: ["Partner whispers instruction to draw picture. Partner draws without questions.", "Results vary wildly. Discuss: why didn't instructions work?", "Try again more precisely. Results more uniform.", "Demonstrate with volunteer: make sandwich literally (need to open butter first!)", "Reflection: what learned about clear instructions?"], notes: "Comedy reveals insight. Students realize: instructions clear in their head, not for someone who doesn't know what they're thinking. Insight transfers to AI.", success: "Completes task with partner's instructions. Identifies what made instructions clear/unclear. Reflection shows understanding that clarity requires considering listener.", extension: "Be the robot for volunteer. When confused, ask specifically WHERE. Watch realization.", aiTools: "None" },
+  "4-1": { title: "Task 4.2A: Prompt Makeover", duration: "2 x 45 min", curriculum: "English, Writing", desc: "Bad prompt to good prompt. Improve step by step. Compare outputs. See how clarity improves results.", activity: ["Show bad prompt: tell me about space.", "What's wrong? What doesn't AI know?", "Rebuild together: version 2-4 progressively better.", "Generate output at each stage. Compare.", "Students pick topic, write 4 versions. Create improvement chart showing progression."], notes: "Students internalize: bad prompts aren't AI's fault. They show human hasn't clarified thinking. Reframe is powerful.", success: "Chart shows clear progression. Output improves noticeably. Can articulate what made each better.", extension: "Write Prompt Writing Guide for classmates.", aiTools: "ChatGPT, Gemini, Claude (teacher-controlled)" },
+  "4-2": { title: "Task 4.3A: Prompt Battle", duration: "2 x 45 min", curriculum: "English, Competitive", desc: "Pairs compete: write best prompt to get AI to generate specific output (funny story, detailed recipe, historical explanation). Analyze winning prompt.", activity: ["Announce challenge: write prompt that gets BEST funny story.", "Introduce R.O.C.K.S. quickly.", "Pairs craft, test, refine prompts (20 min).", "Lesson 2: generate output for all prompts (anonymously). Class votes on best output.", "Analyze winning prompt: what did it do right? Which R.O.C.K.S. elements?", "Winning pair explains thinking."], notes: "Competition motivates. Revelation: winning prompt wasn't longer/fancier, it was clearer. That clarity is thinking skill.", success: "Prompts specific, include R.O.C.K.S. elements. Output quality differs based on prompt quality. Winners articulate why theirs worked.", extension: "Repeat next week. Do prompts improve over time? Plot quality scores.", aiTools: "ChatGPT or Claude" },
+  "4-3": { title: "Task 4.4A: Prompt Laboratory", duration: "3 x 50 min", curriculum: "Digital Technologies, Scientific Method", desc: "Design experiment: base prompt, change ONE element at a time (role, detail level, constraints, example). Generate output after each change. Document changes.", activity: ["Explain experiment. Base prompt: explain photosynthesis. Variables: add for 10-year-old, add example, specify length, ask analogies.", "Students design own prompt experiment, identify 3-4 variables.", "Execute: change one, generate output, record what changed. Why did variable matter?", "Lab report: hypothesis, method, results table, discussion.", "Presentations and synthesis."], notes: "Combines scientific method with prompt engineering. Structured prevents random trial-error. Teaches systematic thinking.", success: "Experiment clearly designed. Report shows data collection. Results table clear. Discussion articulates learning about prompting.", extension: "Compare with classmate. Same variables matter across prompts? Write meta-analysis.", aiTools: "ChatGPT or Claude" },
+  "4-4": { title: "Task 4.5A: Custom AI Assistant", duration: "3-4 lessons + hw", curriculum: "Digital Technologies, Design", desc: "Design system prompt for custom AI for specific purpose (Socratic maths tutor, historian asking questions, writing coach). Test iteratively. Refine based on feedback.", activity: ["Identify problem: I need help getting unstuck without answer given.", "Design system prompt using R.O.C.K.S. extended: role, objective, context, constraints, tone, format.", "Test 1: use own assistant. Record experience. What worked? Failed? Change?", "Test 2: different student tests it. Record experience.", "Refine based on two users.", "Reflection: what made system prompt effective? Learn about designing for users?"], notes: "Teaches design thinking, empathy, iterative refinement. Discover designing for others harder than expected. Valuable learning.", success: "Prompt detailed, includes R.O.C.K.S. Two users test, feedback documented. Refined version shows clear improvements. Reflection shows design understanding.", extension: "Share with class. Can others use effectively? Collect feedback. Iterate again.", aiTools: "ChatGPT with custom instructions / Claude Projects" },
+  "4-5": { title: "Task 4.7A: Prompt as Assessment", duration: "3-4 lessons", curriculum: "IB/Advanced Assessment", desc: "Design sophisticated prompts that demonstrate mastery. Prompts themselves (not AI output) are assessment artefact. Reveal deep understanding.", activity: ["Explain: judge expertise by quality of questions asked.", "Design collection of prompts that progressively reveal understanding in your subject.", "Example: basic prompt - explain concept. Sophisticated - design prompt diagnosing misconceptions. Expert - create system prompt preventing students getting answer.", "Accompany each: why designed this, what understanding needed, what sophisticated answer looks like.", "Reflection: what designing prompts taught about own understanding?"], notes: "Capstone activity. Real expertise shown in questions you can ask. Reframes assessment.", success: "Collection demonstrates sophisticated understanding. Prompts well-crafted, thoughtful reflection. Progression basic to expert clear. Reflection shows genuine metacognition.", extension: "Publish prompt collection as real resource.", aiTools: "None (The prompt IS the product)" },
+
+  // Move 5
+  "5-0": { title: "Task 5.1A: True or Tricked?", duration: "45 min", curriculum: "Thinking, Literacy", desc: "Game: AI facts mixed with absurdities. Vote true/false. Learn confident-sounding language does not mean truth.", activity: ["Prepare 5-6 facts (some true, some absurd).", "Present one at a time. Vote true/false.", "Reveal answer. Discuss: why seemed true? What made you doubt?", "Draw picture: something sounds true but is silly."], notes: "Keep lighthearted. Plant seed: sounds certain is not evidence. Habit of questioning.", success: "Identify 2+ true facts and false facts correctly. Discussion shows thinking about believability.", extension: "Invent own true-or-false. Trick family. Report what they caught.", aiTools: "None" },
+  "5-1": { title: "Task 5.2A: Spot the Silly", duration: "45 min", curriculum: "Visual Literacy", desc: "AI-generated images have obvious errors. Hunt for them. Create detection guide.", activity: ["Show AI images one at a time. What's weird?", "Common fails: 6 fingers, gibberish text, impossible physics.", "Create class guide: hands, text, background, physics.", "Game: find error fastest.", "Reflection: pretty doesn't mean real."], notes: "Fun and builds critical visual literacy. AI images have tells if you look carefully.", success: "Identify 2+ errors per image. Guide accurate and usable. Show observation.", extension: "Real vs AI image mix. Can classmates tell difference? What accuracy?", aiTools: "AI images (teacher-sourced, vetted)" },
+  "5-2": { title: "Task 5.3A: Fact-Check Challenge", duration: "2 x 45 min", curriculum: "Information Literacy", desc: "AI writes about topic students know well. Fact-check EVERY claim. How many errors found?", activity: ["Brainstorm topics they know: school, town, book, animals.", "AI writes fact file (teacher-prepared).", "Teach fact-checking: pick claim, extract it, find source, compare, mark green/red/orange.", "Systematically fact-check whole document. Create verification table.", "Tally: out of 20 claims, how many true? False?", "Discussion: why did AI get wrong? Made up or confused?"], notes: "Builds verification habit. Won't always fact-check (impractical) but know they should for important claims.", success: "Table complete and accurate. Identifies 1+ false, 1+ true with evidence. Reflection shows understanding.", extension: "Fact-check race: teams given same text. Who finds most errors fastest?", aiTools: "ChatGPT (teacher-generated); trustworthy sources" },
+  "5-3": { title: "Task 5.4A: Deepfake Detective", duration: "2 x 50 min", curriculum: "Digital Literacy, Media Studies", desc: "Learn to identify AI-generated images, audio, video. Compile detection guide. Test on mixed samples.", activity: ["Introduce deepfakes. Show examples from research sites.", "Teach detection: details (eyes, teeth, background), symmetry, reverse image search, source check.", "Audio: speech patterns, breathing, voice quality. Video: mouth movements, blinking, physics.", "Show mixed batch real/fake. Predict and check accuracy.", "Create detection guide poster.", "Reflection: why important to detect? What happens if believe false?"], notes: "Media literacy for AI age. Students leave understanding: AI can fake AND there are ways to check. Empowerment key.", success: "Guide accurate, covers multiple types. Identify 3+ AI correctly. Reflection shows understanding.", extension: "Research real deepfake that went viral. How detected? What happened?", aiTools: "AI samples, detection tools" },
+  "5-4": { title: "Task 5.5A: Filter Bubble Experiment", duration: "2 x 50 min + hw", curriculum: "Digital Citizenship, Research", desc: "Track AI recommendations for 1 week (YouTube, TikTok, social). Analyze: echo chamber? Diverse views? Map information diet.", activity: ["Introduce filter bubble: AI learns what you like, recommends more.", "Track sheet: log 5-10 daily recommendations for week.", "Analyze: topic diversity? Viewpoint diversity? Increasingly extreme content?", "Create pie chart: breakdown of topics/viewpoints recommended.", "Discussion: notice narrowing? Problem? Why?"], notes: "Systems thinking applied to own lives. Often genuine insight: only see my side. That awareness is goal.", success: "Log complete, 1 week, 5-10 daily. Chart clear and accurate. Reflection shows critical thinking.", extension: "Break filter bubble deliberately: search opposite viewpoints. Did algorithm diversify or pull back?", aiTools: "Recommendation algorithms (YouTube, TikTok)" },
+  "5-5": { title: "Task 5.6A: Source Quality Analysis", duration: "3 x 50 min + research", curriculum: "NCEA/IB Research, Literacy", desc: "AI generates research summary with citations. Evaluate EVERY source: quality, relevance, exists?", activity: ["Explain: AI cites sources. Do they actually exist? Relevant? Your job to check.", "AI generates 500-word summary with citations (teacher-prepared).", "Create Source Audit spreadsheet: citation, exists?, relevant?, quality (peer-reviewed? recent? credible author?)", "Search each source: Google Scholar, databases, catalogue.", "Tally: out of X citations, how many exist? Relevant?", "Report: evaluation of AI sources. What does this teach me about using AI for research?"], notes: "Anti-plagiarism and source evaluation training. Develop scepticism of AI citations without cynicism.", success: "Audit thorough. Finds 5+ sources, checks each. Report clear and evidenced. Articulates lesson.", extension: "Compare two AI tools on same topic. Same citations? Different? Some don't exist? Analysis.", aiTools: "ChatGPT, Claude, Gemini; databases; Google Scholar" },
+
+  // Move 6
+  "6-0": { title: "Task 6.1A: My Real Story", duration: "45 min", curriculum: "Storytelling, Identity", desc: "Tell story only YOU can tell: real experience. Draw, dramatize, write. AI wasn't there. You were. That's real.", activity: ["Ask: funny? sad? scary? learned something?", "Share in pairs. Listener asks: when? What did you feel? Learn?", "Explain: AI can write scary story. But AI wasn't there. Doesn't know YOUR scared.", "Create story: drawn, dramatized, written. Own words. Details only you know.", "Share in circle. Celebrate: nobody else could tell us this.", "Display: Our Real Stories"], notes: "Affirms human experience is valuable and unique. Even Y1-2 feel difference between real narrative and generic.", success: "Story includes specific sensory details. Own voice (not textbook-sounding). Reflection shows understanding.", extension: "Tell your story to younger class. Could AI have told this?", aiTools: "None" },
+  "6-1": { title: "Task 6.2A: Make It With Your Hands", duration: "2 x 45 min", curriculum: "Art, Design, Making", desc: "Create something physical: paint, sculpture, collage, craft. Ask AI to describe it. What does AI miss? What is irreplaceable about human-made?", activity: ["Lesson 1: create art or craft (no brief - just make something).", "Emphasize: your hands, choices, creative process. Take time. Make it yours.", "Lesson 2: display, photograph each.", "Show AI-generated image (same topic if possible). Compare: different how? What AI misses?", "Write/draw: this is mine, this is AI, here's what mine has AI doesn't."], notes: "Tactile and celebratory. Students know making is different than generating. Process matters. Hands create real.", success: "Art complete and genuine. Articulates what human has that AI doesn't (texture, emotion, intentionality, surprise). Reflection shows engagement.", extension: "Interview artist: process? Why made this? Surprised? AI can't tell STORY behind image.", aiTools: "AI image generator (for comparison)" },
+  "6-2": { title: "Task 6.3A: Interview An Expert", duration: "2 x 50 min + interview time", curriculum: "Communication, Listening", desc: "Identify and interview community member with expertise. Compare what learn from real conversation to what learn from AI.", activity: ["Brainstorm: who in community knows interesting things? (librarian, builder, nurse, farmer, musician, engineer).", "Select someone. Prepare 5-6 genuine questions.", "Interview skills: listen more than talk, follow-up questions, genuine curiosity.", "After interview, compare: what real person taught that AI couldn't? Different how?", "Write reflection: what learned from person that couldn't learn from AI?"], notes: "Teaches expertise is embodied, contextual, told through story. Builds community. Knowledge lives in people.", success: "Interview captures genuine info and personal insights. Reflection clearly articulates what human expert offered AI couldn't.", extension: "Ask AI same questions (teacher-shown). Compare: human vs AI insights on same topic.", aiTools: "Community member" },
+  "6-3": { title: "Task 6.4A: Local Investigation", duration: "3-4 lessons + fieldwork", curriculum: "Social Sciences, Geography, Research", desc: "Investigate genuine local issue (neighbourhood, environment, community project). AI cannot visit neighborhood. You can. Real research.", activity: ["Brainstorm: what happening in school area? New building? Pollution concerns? New business? Traffic problem? Community space?", "Define research question: what really going on?", "Research plan: visit/observe/photograph, collect primary sources, interview if possible, read secondary.", "Fieldwork: students do it. Visit, observe, collect.", "Analyze: what did primary investigation reveal? What did internet miss?", "Present: here's what really happening in neighborhood.", "Reflection: what could learn from internet alone? What learned being there?"], notes: "Real research with real impact. Ground truth - sometimes you have to see yourself.", success: "Plan clear, feasible. Primary data thorough. Analysis integrates sources. Presentation evidence-based. Reflection articulates fieldwork value.", extension: "Extend: letter to council or school about findings. What action recommend?", aiTools: "None" },
+  "6-4": { title: "Task 6.5A: Find Your Voice", duration: "2 x 50 min + writing", curriculum: "English, Creative Writing, Identity", desc: "Write same topic three times: most natural voice, formal, playful. Analyze: what's distinctively YOURS? Compare to AI writing.", activity: ["Select topic: what does home mean? What makes you angry?", "Piece 1: write freely, natural voice, no editing.", "Piece 2: rewrite formally (academic).", "Piece 3: rewrite playfully (casual/storytelling).", "Analyze: circle sentences that feel most like YOU. Patterns?", "See AI piece on same topic. Compare: how different? What makes human voice irreplaceable?"], notes: "Builds awareness of individual voice and style. Understand voice is real, developed, irreplaceable.", success: "Three pieces show variation. Identifies words/phrases/structures distinctively theirs. Reflection articulates human voice differs from AI.", extension: "Write style guide for yourself: signatures of MY writing? Share with partner.", aiTools: "ChatGPT (teacher-generated)" },
+  "6-5": { title: "Task 6.7A: Portfolio Defence", duration: "Year 13 ongoing + defence", curriculum: "IB/NCEA Capstone", desc: "Curate portfolio of best work (essays, projects, reflections, photos). Write learning narrative connecting pieces into story. Defend orally. Your portfolio, your learning story.", activity: ["Throughout year, collect learning evidence.", "Final term: curate 8-12 pieces. Why these? What do they show?", "Write learning narrative (1000-1500): learning story. How grown? Patterns? Surprised? How pieces connect?", "Prepare portfolio defence: 15-minute oral to panel (teachers, peers, maybe external).", "Show portfolio, tell story, answer questions.", "Panel probes: why this piece? What learned? How shows growth? Do differently?", "Post-defence reflection: what did defence reveal about learning?"], notes: "Authentic assessment at its best. Student voice and agency central. Cannot fake - either own learning or don't.", success: "Portfolio thoughtfully curated. Narrative connects into coherent story. Defence shows genuine ownership: articulates what each taught. Handles questions thoughtfully. Reflection shows growth.", extension: "Share portfolio with younger students. What advice about curating their own learning?", aiTools: "None" },
+
+  // Move 7
+  "7-0": { title: "Task 7.1A: Secrets and Sharing", duration: "45 min + ongoing", curriculum: "Digital Citizenship, Safety", desc: "Never tell AI secrets or things you wouldn't tell stranger. Privacy is power.", activity: ["Ask: what's secret? Wouldn't tell someone just met?", "Examples: address, schedule, fears, health info.", "Explain: AI not person. Not friend. Doesn't keep secrets. What you tell might be stored, used.", "Roleplay: I'm Siri. What tell? What not?", "Create list: Safe Things for AI vs Secrets to Keep.", "Game: scenarios. OK to tell AI or Don't Tell?", "Reflection drawing: would tell AI ___, would NOT tell ___"], notes: "Privacy literacy at age level. AI is tool, not confidant.", success: "Classify 5+ scenarios correctly. Can articulate why not sharing with AI. Drawings show thoughtful understanding.", extension: "Interview trusted adult: what secrets keep from technology? Why?", aiTools: "None" },
+  "7-1": { title: "Task 7.2A: Is It Fair?", duration: "2 x 45 min", curriculum: "Social Sciences, Ethics", desc: "AI makes decisions about people. Fair or unfair? Who harmed? Explore fairness in AI systems.", activity: ["Present scenarios (age-appropriate): AI decides who goes on trip (past behavior/grades - fair?). AI recommends games (girl plays only boys games - show it?). Hiring AI learned from biased past decisions.", "For each: discuss. Who hurt? Fair? Why?", "Introduce bias: if AI learned from biased data, becomes biased too.", "Real example (age-appropriate): hiring AIs biased against women and people of color.", "Create Fairness Poster: what does fair AI look like?", "Reflection: felt AI treated you unfairly?"], notes: "Plants seed for ethical reasoning. Systems made by people, learned from data, affect real people. Fairness matters.", success: "Identify fairness issues in scenarios. Posters articulate fair AI. Reflections show thoughtful personal consideration.", extension: "Design fair way decide something: seating, team picking. What's fair?", aiTools: "None" },
+  "7-2": { title: "Task 7.3A: My AI Rules", duration: "45 min + ongoing display", curriculum: "Digital Citizenship, Agency", desc: "Create personal AI use policy: what use it for? What not? Why? Personal, thoughtful, displayed.", activity: ["Ask: what use AI for now? Happy with it?", "Brainstorm: good uses? bad uses?", "Introduce agency: you decide. What will YOU use for? Avoid? Why?", "Write/draw personal rules. Must include reason.", "Rules diverse (reflecting values) and thoughtful.", "Classroom display: Our AI Rules.", "Revisit in 3 months."], notes: "Develops intentional use vs passive consumption. Students know they have agency.", success: "Rules have clear reasons. Diverse and thoughtful. Some show critical thinking (not using when with friends because face-to-face matters).", extension: "Revisit rules in 3 months. Stuck to them? Changed? Why?", aiTools: "None" },
+  "7-3": { title: "Task 7.4A: AI Ethics Debate", duration: "2 x 50 min + prep", curriculum: "Debating, Ethics", desc: "Structured debates on AI ethics scenarios: facial recognition in schools? AI diagnose diseases? AI remove harmful content? Students argue multiple positions, develop nuanced views.", activity: ["4-5 debates: schools and facial recognition, AI medical diagnosis, content moderation, AI predicting crime.", "Divide into groups: proposers (for), opposers (against), judges.", "Prep: build arguments. What benefits? Risks? Trade-offs?", "Debates 5-10 minutes. Judges assess argument quality, not position.", "Debrief: hardest part? What learned arguing position you disagree?", "Reflection: based on debate, what's MY view? Why?"], notes: "Ethics is complex. Students argue position they don't believe, discover genuine benefits and risks. Nuance learned.", success: "Arguments evidence-based and nuanced. Judges assess reasoning quality. Reflection shows critical thinking about issue.", extension: "Write policy brief: should school implement [AI tech]? Based on debate learning, recommendation?", aiTools: "None" },
+  "7-4": { title: "Task 7.5A: Data Diary", duration: "1 week tracking + 2 x 50 min", curriculum: "Digital Citizenship, Systems Thinking", desc: "Track every data generated 1 week: location, browsing, social media, devices. Map where it goes. What companies do with it.", activity: ["Explain data collection: every device use generates data.", "Diary: daily activity log - what I did, data generated, where goes, why.", "Complete for 1 week.", "Analyze diaries: how much per day? Which companies have most? What could do?", "Visualize: information diet poster/infographic.", "Reflection: surprised? Care where it goes? Change anything?"], notes: "Systems-level thinking applied to own lives. Most astonished. That awareness first step to intentional use.", success: "Diary complete for week, daily entries. Data map accurate, comprehensive. Reflection shows critical thinking.", extension: "Calculate: if X data per day, how much per year? Lifetime? Visualize.", aiTools: "None" },
+  "7-5": { title: "Task 7.7A: AI Policy Submission", duration: "4-6 lessons + research + writing", curriculum: "IB/NCEA Capstone, Civic Engagement", desc: "Write formal submission to real government AI policy consultation. Develop evidence-based position. Submit your views. Real influence.", activity: ["Identify real policy consultation (NZ government, education ministry, council, international).", "Research: what is consultation achieving? Key questions? Stakeholders?", "Develop position: what should happen? Why? What evidence?", "Draft submission (500-1000 words): professional, clear argument, evidence-based.", "Peer review, refine.", "Submit officially.", "Follow up: was it read? Response? What happened?", "Reflection: what like participating in real policy? Feel heard? More effective next time?"], notes: "Democracy in action. Voice matters. Policy made by people, including young people. Evidence and argument drive change.", success: "Submission professional, evidence-based, clearly argued. Position thoughtful, not dogmatic. Pursues follow-up. Reflects on participation experience.", extension: "If read and cited, literally shaping policy. If not, data: what would be more compelling? Iterate.", aiTools: "Government consultation documents, policy research" }
+};
+
+const TaskPreviewCard = ({ task, onOpenFull, onClose, moveColor, moveBorder }) => {
+  if (!task) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
+      <div 
+        className={`bg-white rounded-xl shadow-2xl w-full max-w-lg border-t-8 ${moveBorder} animate-in fade-in zoom-in duration-200`}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className={`p-5 ${moveColor} flex justify-between items-start border-b`}>
+          <div>
+            <h3 className="text-xl font-bold mb-1">{task.title}</h3>
+            <div className="flex flex-wrap gap-3 text-sm font-medium opacity-90">
+              <span className="flex items-center gap-1"><Clock size={14}/> {task.duration.split(' ')[0]}</span>
+            </div>
+          </div>
+          <button onClick={onClose} className="p-2 hover:bg-black/10 rounded-full transition-colors">
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="p-6 space-y-4">
+          <p className="text-gray-700 leading-relaxed text-lg font-medium">{task.desc}</p>
+          
+          <div className="pt-2">
+            <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wide mb-2">Curriculum Links</h4>
+            <div className="flex items-center gap-2 text-gray-800 bg-gray-100 p-2 rounded-lg">
+                <BookOpen size={16} className="text-gray-500"/>
+                {task.curriculum}
+            </div>
+          </div>
+
+          <div className="pt-4 flex gap-3">
+            <button 
+                onClick={onOpenFull}
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-blue-200"
+            >
+                View Full Lesson Plan <ArrowRight size={18} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const FullLessonPlan = ({ task, onBack, moveColor }) => {
+  if (!task) return null;
+  
+  // Helper to render activity steps list or paragraph
+  const renderActivity = () => {
+    if (Array.isArray(task.activity)) {
+      return (
+        <ul className="space-y-4 mt-4">
+          {task.activity.map((step, idx) => (
+            <li key={idx} className="flex gap-4 text-gray-800 leading-relaxed text-lg group">
+              <span className={`flex-shrink-0 w-8 h-8 rounded-full ${moveColor} font-bold text-sm flex items-center justify-center mt-0.5 border border-current shadow-sm`}>{idx + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    }
+    return <p className="text-gray-800 leading-relaxed mt-2 whitespace-pre-line text-lg">{task.activity}</p>;
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 animate-in slide-in-from-bottom duration-300">
+      <div className={`sticky top-0 z-40 bg-white border-b shadow-sm`}>
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <button onClick={onBack} className="flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-gray-900 transition-colors">
+                <ArrowLeft size={20} /> Back to Matrix
+            </button>
+            <div className="flex gap-2">
+                <button className="p-2 hover:bg-gray-100 rounded-full text-gray-500 hover:text-gray-900" title="Print"><Printer size={20}/></button>
+            </div>
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-6 py-12 space-y-12">
+        {/* Header Section */}
+        <div className="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100">
+            <div className="flex items-center gap-3 mb-6">
+                 <span className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${moveColor}`}>
+                    Lesson Plan
+                 </span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-6">{task.title}</h1>
+            <p className="text-xl text-gray-600 leading-relaxed border-l-4 border-gray-200 pl-6">{task.desc}</p>
+            
+            <div className="flex flex-wrap gap-6 mt-8 pt-8 border-t border-gray-100">
+                <div className="flex items-center gap-2 text-gray-600 font-medium">
+                    <Clock size={20} className="text-gray-400" />
+                    {task.duration}
+                </div>
+                <div className="flex items-center gap-2 text-gray-600 font-medium">
+                    <BookOpen size={20} className="text-gray-400" />
+                    {task.curriculum}
+                </div>
+                {task.aiTools && (
+                    <div className="flex items-center gap-2 text-gray-600 font-medium">
+                        <Laptop size={20} className="text-gray-400" />
+                        <span className="text-indigo-600 font-semibold">{task.aiTools}</span>
+                    </div>
+                )}
+            </div>
+        </div>
+
+        {/* Core Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            {/* Left Column (Main Activity) */}
+            <div className="lg:col-span-2 space-y-8">
+                <section className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                    <h2 className="flex items-center gap-3 text-2xl font-bold text-gray-900 mb-6 pb-4 border-b border-gray-100">
+                        <GraduationCap className="text-blue-600" size={28} /> What Students Do
+                    </h2>
+                    {renderActivity()}
+                </section>
+
+                <section className="bg-green-50 rounded-2xl p-8 border border-green-100">
+                    <h2 className="flex items-center gap-3 text-xl font-bold text-green-900 mb-4">
+                        <CheckCircle className="text-green-600" size={24} /> Success Looks Like
+                    </h2>
+                    <p className="text-green-900 text-lg leading-relaxed">{task.success}</p>
+                </section>
+            </div>
+
+            {/* Right Column (Teacher Notes & Sidebar) */}
+            <div className="space-y-6">
+                <div className="bg-amber-50 rounded-2xl p-8 border border-amber-100 shadow-sm">
+                    <h2 className="flex items-center gap-3 text-xl font-bold text-amber-900 mb-4">
+                        <Lightbulb className="text-amber-600" size={24} /> Teacher Notes
+                    </h2>
+                    <p className="text-amber-900 leading-relaxed italic text-lg">{task.notes}</p>
+                </div>
+
+                <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <h2 className="flex items-center gap-3 text-lg font-bold text-indigo-900 mb-4">
+                        <ArrowRight className="text-indigo-600" size={20} /> Extension
+                    </h2>
+                    <p className="text-gray-700 leading-relaxed">{task.extension}</p>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default function ThinkBiggerExplorer() {
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'full'
+
+  const getTask = (moveIndex, yearIndex) => {
+    return tasks[`${moveIndex}-${yearIndex}`];
+  };
+
+  const handleTaskClick = (task, color, border) => {
+    setSelectedTask({ ...task, moveColor: color, moveBorder: border });
+    // Don't change viewMode yet, just show modal
+  };
+
+  const handleOpenFull = () => {
+    setViewMode('full');
+  };
+
+  const handleBackToGrid = () => {
+    setViewMode('grid');
+    setSelectedTask(null);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedTask(null);
+  };
+
+  if (viewMode === 'full' && selectedTask) {
+    return <FullLessonPlan task={selectedTask} onBack={handleBackToGrid} moveColor={selectedTask.moveColor} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900 font-sans">
+      {/* Header */}
+      <header className="bg-white border-b sticky top-0 z-30 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
+                THINK BIGGER <span className="text-blue-600">Task Explorer</span>
+              </h1>
+              <p className="text-gray-500 text-sm mt-1">58 Classroom-Ready AI Literacy Tasks | Years 1–13</p>
+            </div>
+            <div className="text-xs font-medium text-gray-400 border px-3 py-1 rounded-full self-start md:self-auto">
+              Diocesan School for Girls | 2026
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Matrix */}
+      <main className="max-w-7xl mx-auto px-2 md:px-4 py-8 overflow-x-auto">
+        <div className="min-w-[1000px]">
+          
+          {/* Column Headers */}
+          <div className="grid grid-cols-[250px_repeat(6,1fr)] gap-4 mb-4">
+            <div className="font-bold text-gray-400 uppercase text-xs tracking-wider self-end pb-2">Big Moves</div>
+            {yearLevels.map((year, i) => (
+              <div key={i} className="bg-gray-800 text-white rounded-t-lg py-3 px-2 text-center font-bold shadow-md">
+                {year}
+              </div>
+            ))}
+          </div>
+
+          {/* Rows */}
+          <div className="space-y-4">
+            {moves.map((move, moveIndex) => (
+              <div key={move.id} className="grid grid-cols-[250px_repeat(6,1fr)] gap-4">
+                {/* Move Header Row */}
+                <div className={`rounded-l-lg p-4 flex flex-col justify-center ${move.color} border-l-4 ${move.border} shadow-sm relative overflow-hidden group`}>
+                  <move.icon className="absolute -right-4 -bottom-4 opacity-10 w-24 h-24 group-hover:scale-110 transition-transform" />
+                  <h2 className="font-bold text-lg relative z-10">{move.title}</h2>
+                </div>
+
+                {/* Task Cells */}
+                {yearLevels.map((_, yearIndex) => {
+                  const task = getTask(moveIndex, yearIndex);
+                  
+                  if (!task) return (
+                    <div key={yearIndex} className="bg-gray-100 rounded-lg opacity-50 border border-dashed border-gray-300"></div>
+                  );
+
+                  return (
+                    <button
+                      key={yearIndex}
+                      onClick={() => handleTaskClick(task, move.color, move.border)}
+                      className={`bg-white p-3 rounded-lg border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 text-left flex flex-col h-full group relative overflow-hidden ${move.hoverBorder}`}
+                    >
+                      <div className={`absolute top-0 left-0 w-1 h-full ${move.color.split(' ')[0]}`}></div>
+                      <span className="text-xs font-bold text-gray-400 mb-1">{task.title.split(':')[0]}</span>
+                      <span className="font-semibold text-sm text-gray-800 leading-tight group-hover:text-blue-600 line-clamp-3">
+                        {task.title.split(':')[1]}
+                      </span>
+                      <div className="mt-auto pt-3 flex items-center gap-1 text-xs text-gray-400">
+                        <Clock size={12} /> {task.duration.split(' ')[0]}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* Preview Modal */}
+      {selectedTask && viewMode === 'grid' && (
+        <TaskPreviewCard 
+          task={selectedTask} 
+          onOpenFull={handleOpenFull}
+          onClose={handleCloseModal} 
+          moveColor={selectedTask.moveColor}
+          moveBorder={selectedTask.moveBorder}
+        />
+      )}
+
+      <footer className="max-w-7xl mx-auto px-4 py-8 text-center text-gray-400 text-sm">
+        <p>Interactive Companion for THINK BIGGER © 2026</p>
+      </footer>
+    </div>
+  );
+}
